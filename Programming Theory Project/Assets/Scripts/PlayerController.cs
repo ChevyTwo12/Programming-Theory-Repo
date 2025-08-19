@@ -4,9 +4,11 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     public float moveForce = 10.0f;
+    public InputActionReference moveAction;
+
+    public Transform cameraTransform;
 
     private Rigidbody rb;
-    private Vector2 moveInput;
 
     private void Awake()
     {
@@ -15,13 +17,13 @@ public class PlayerController : MonoBehaviour
 
     public void OnMove(InputAction.CallbackContext context)
     {
-        moveInput = context.ReadValue<Vector2>();
-    }
+        Vector2 input = context.ReadValue<Vector2>();
 
-    private void FixedUpdate()
-    {
-        Vector3 force = new Vector3(moveInput.x, 0, moveInput.y) * moveForce;
-        rb.AddForce(force, ForceMode.Force);
+        Vector3 camForward = Vector3.ProjectOnPlane(cameraTransform.forward, Vector3.up).normalized;
+        Vector3 camRight = Vector3.ProjectOnPlane(cameraTransform.right, Vector3.up).normalized;
+        Vector3 moveDir = (camForward * input.y + camRight * input.x).normalized;
+
+        rb.AddForce(moveDir * moveForce, ForceMode.Acceleration);
     }
 
 }
