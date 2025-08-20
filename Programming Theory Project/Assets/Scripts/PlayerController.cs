@@ -6,6 +6,7 @@ public class PlayerController : MonoBehaviour
 
     private float speed = 5.0f;
     private Rigidbody playerRb;
+    private int collectiblesHeld = 0;
 
     private void Awake()
     {
@@ -16,6 +17,15 @@ public class PlayerController : MonoBehaviour
     {
         float forwardInput = Input.GetAxis("Vertical");
         playerRb.AddForce(focalPoint.transform.forward * speed * forwardInput);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Collectible"))
+        {
+            Destroy(other.gameObject);
+            collectiblesHeld++;
+        }
     }
 
 }
