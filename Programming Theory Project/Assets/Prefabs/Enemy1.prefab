@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 693247865877048241}
   m_Layer: 0
   m_Name: Enemy1
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -96,7 +96,7 @@ SphereCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1537766784496548809}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 7d51b7cf8b431aa4087d4fcb13cff7e7, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
