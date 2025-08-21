@@ -2,10 +2,10 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
-    private Rigidbody enemyRb;
-    private GameObject player;
+    protected Rigidbody enemyRb;
+    protected GameObject player;
 
-    public float speed = 3.0f;
+    protected float speed = 3.0f;
 
     void Start()
     {
@@ -15,10 +15,20 @@ public class Enemy : MonoBehaviour
 
     void Update()
     {
+        EnemyMovement();
+
+        DestroyFallenEnemy();
+    }
+
+    public virtual void EnemyMovement()
+    {
         Vector3 lookDirection = (player.transform.position - transform.position).normalized;
 
         enemyRb.AddForce(lookDirection * speed);
+    }
 
+    private void DestroyFallenEnemy()
+    {
         if (transform.position.y < -10)
         {
             Destroy(gameObject);

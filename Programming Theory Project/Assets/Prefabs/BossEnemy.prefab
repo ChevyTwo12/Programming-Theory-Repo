@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2411727037350757270}
   - component: {fileID: 8847526735064894263}
   - component: {fileID: 1778648448318997543}
-  - component: {fileID: 3564777667482721869}
+  - component: {fileID: 4587257261443387829}
   m_Layer: 0
   m_Name: BossEnemy
   m_TagString: Boss
@@ -137,7 +137,7 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &3564777667482721869
+--- !u!114 &4587257261443387829
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -146,7 +146,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 2850901079910574263}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7d0b621c4a65dd944b74aeaa1c1f7314, type: 3}
+  m_Script: {fileID: 11500000, guid: 35788473afe74b845b71dc2100a56801, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 4
